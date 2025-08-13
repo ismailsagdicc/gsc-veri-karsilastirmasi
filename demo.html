@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Console Demo - Karşılaştırma Verileri</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Google Sans', Roboto, Arial, sans-serif;
+            margin: 40px;
+            background-color: #f8f9fa;
+        }
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .demo-title {
+            color: #1a73e8;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e8eaed;
+        }
+        .comparison-table th {
+            background-color: #f8f9fa;
+            font-weight: 500;
+            color: #5f6368;
+        }
+        .metric-name {
+            font-weight: 500;
+            color: #202124;
+        }
+        .metric-value {
+            font-family: 'Roboto Mono', monospace;
+            color: #1a73e8;
+        }
+        .info-box {
+            background-color: #e8f0fe;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .info-box h3 {
+            margin-top: 0;
+            color: #1a73e8;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1 class="demo-title">Search Console Karşılaştırma Demo</h1>
+        
+        <div class="info-box">
+            <h3>ℹ️ Demo Açıklaması</h3>
+            <p>Bu sayfa, Google Search Console'daki karşılaştırma verilerinin nasıl görüneceğini gösterir. 
+            Eklenti yüklendiğinde, yüzde değişimler otomatik olarak hesaplanıp gösterilecektir.</p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Metrik</th>
+                    <th>Önceki Dönem</th>
+                    <th>Mevcut Dönem</th>
+                    <th>Değişim</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="metric-name">Gösterimler</td>
+                    <td class="metric-value">15,420</td>
+                    <td class="metric-value">18,750</td>
+                    <td class="metric-value">+21.6%</td>
+                </tr>
+                <tr>
+                    <td class="metric-name">Tıklamalar</td>
+                    <td class="metric-value">1,240</td>
+                    <td class="metric-value">1,180</td>
+                    <td class="metric-value">-4.8%</td>
+                </tr>
+                <tr>
+                    <td class="metric-name">CTR</td>
+                    <td class="metric-value">8.0%</td>
+                    <td class="metric-value">6.3%</td>
+                    <td class="metric-value">-21.3%</td>
+                </tr>
+                <tr>
+                    <td class="metric-name">Ortalama Pozisyon</td>
+                    <td class="metric-value">12.4</td>
+                    <td class="metric-value">10.8</td>
+                    <td class="metric-value">+12.9%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="info-box">
+            <h3>🚀 Eklenti Özellikleri</h3>
+            <ul>
+                <li><strong>Otomatik Hesaplama:</strong> Yüzde değişimler otomatik hesaplanır</li>
+                <li><strong>Görsel Gösterim:</strong> Pozitif değişimler yeşil, negatif değişimler kırmızı</li>
+                <li><strong>Gerçek Zamanlı:</strong> Sayfa değişikliklerinde anında güncellenir</li>
+                <li><strong>Responsive:</strong> Tüm ekran boyutlarında uyumlu</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>📱 Kurulum Talimatları</h3>
+            <ol>
+                <li>Chrome'da <code>chrome://extensions/</code> adresine gidin</li>
+                <li>Geliştirici modunu açın</li>
+                <li>"Paketlenmemiş öğe yükle" ile bu klasörü seçin</li>
+                <li>Google Search Console'da eklentiyi test edin</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // Demo için yüzde değişimleri göster
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Search Console Karşılaştırma Asistanı Demo yüklendi');
+            
+            // Demo verilerinde yüzde değişimleri vurgula
+            const changeCells = document.querySelectorAll('.metric-value:last-child');
+            changeCells.forEach(cell => {
+                const text = cell.textContent;
+                if (text.includes('+')) {
+                    cell.style.color = '#137333';
+                    cell.style.fontWeight = '500';
+                } else if (text.includes('-')) {
+                    cell.style.color = '#c5221f';
+                    cell.style.fontWeight = '500';
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

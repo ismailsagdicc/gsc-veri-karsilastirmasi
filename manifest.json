@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Search Console Karşılaştırma Asistanı",
+  "version": "1.0",
+  "description": "Google Search Console'da karşılaştırma yaparken yüzde değişimleri gösterir",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://search.google.com/*",
+    "*://*.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://search.google.com/search-console/*",
+        "*://search.google.com/*",
+        "*://*.google.com/search-console/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Search Console Karşılaştırma Asistanı",
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["styles.css"],
+      "matches": ["*://search.google.com/*"]
+    }
+  ]
+} 
